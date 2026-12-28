@@ -139,7 +139,9 @@
   .screen{position:relative;width:100%;height:100%;overflow:hidden;background:#0e1330}
   .layer{position:absolute;inset:0}
   .scene .drag{cursor:grab;touch-action:none}
+  #lampCone{pointer-events:none}   /* the lamp beam must not block the books behind it */
   .scene .drag.grabbing{cursor:grabbing}
+  @media (hover:none){ .scene .drag{touch-action:pan-y} }   /* phones: swiping over the desk still scrolls the page */
   .scene .drag.grabbing > *{filter:drop-shadow(0 10px 8px #0009)}
   #cup .cupbody{transform-box:fill-box;transform-origin:20% 100%}
   #cup.sip .cupbody{animation:sip .9s cubic-bezier(.3,1.4,.5,1)}
@@ -189,7 +191,12 @@
   @keyframes fadeScene{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 
   .cap{position:absolute;left:32px;top:50%;max-width:400px;z-index:3;opacity:0;pointer-events:none}
-  .cap.live{pointer-events:auto}
+  .cap{transition:opacity .18s ease,transform .3s ease}
+  .cap.live{pointer-events:auto;transition:opacity .35s ease .15s,transform .45s cubic-bezier(.2,.8,.2,1) .12s}
+  .capbg{transition:opacity .35s ease}
+  /* monitor: only one screen is ever visible; the new one fades in on a timer, not with the scroll */
+  .layer{opacity:0;visibility:hidden}
+  .layer.show{opacity:1;visibility:visible;transition:opacity .3s ease}
   .cap .eyebrow{display:block;margin-bottom:12px}
   .cap h3{font-size:clamp(30px,3.6vw,48px);line-height:1.02;letter-spacing:-.03em;font-weight:800}
   .cap h3 em{font-family:var(--serif);font-weight:400;color:var(--amber2)}
@@ -515,6 +522,27 @@
     .jlist strong{font-size:16px}.jlist span{font-size:14px}
   }
 
+  /* ---------- header links + contact buttons ---------- */
+  .nav a{font-size:16px;color:#cfcad8}
+  .cacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .cacts .btn{font-size:15px}
+  .cacts .ghost{border:1px solid #ffffff2e}
+  .popen{position:absolute;right:16px;bottom:16px;z-index:2}
+  @media (hover:hover){ .popen{display:none} }   /* computers show the PDF itself */
+  @media (max-width:999px){
+    .nav a:not([data-sec=contact]){display:none}
+    .nav a{padding:8px 6px;font-size:17px;font-weight:600;color:#e9e4f0}
+    .nav a.active{background:none;color:var(--amber2)}
+    .nav + .rlink{margin-left:0}
+  }
+  @media (max-width:480px){
+    .top{gap:8px;padding-left:16px;padding-right:16px}
+    .top .sig{font-size:32px}
+    .nav a,.top .rlink{font-size:15.5px;padding:8px 4px}
+    .bulb{margin-left:4px}
+  }
+  @media (max-width:349px){ .nav{display:none} .nav + .rlink{margin-left:auto} }
+
   /* ---------- loading screen: a 3D cube of code that assembles as the page loads ---------- */
   html.loading,html.loading body{overflow:hidden}
   #loader{--k:0;position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;
@@ -563,6 +591,7 @@
   @media (prefers-reduced-motion:reduce){ #loader .cube,#loader .floor,#loader .lamp::after{animation:none} #loader .cube{transform:rotateX(-24deg) rotateY(35deg)} }
 </style>
 <script>document.documentElement.classList.add('loading')</script>
+<noscript><style>#loader{display:none!important}.reveal,.name .ch{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div id="loader" role="status" aria-live="polite" aria-label="Loading the portfolio">
@@ -586,6 +615,12 @@
 
 <header class="top">
   <a href="#home" class="sig">Santheesh</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#work" data-sec="work">Work</a>
+    <a href="#skills-jump" data-sec="skills">Skills</a>
+    <a href="#journey" data-sec="journey">Journey</a>
+    <a href="#contact" data-sec="contact">Contact</a>
+  </nav>
   <a class="rlink" href="resume.pdf" target="_blank">Résumé</a>
   <button class="bulb" id="cord" aria-label="Open menu" title="Pull for menu">
     <span class="halo"></span>
@@ -681,9 +716,9 @@
             <rect x="250" y="190" width="280" height="225" rx="10" fill="#0d0d14" stroke="#2a2a38" stroke-width="2"/>
             <foreignObject x="260" y="200" width="260" height="196">
               <div xmlns="http://www.w3.org/1999/xhtml" class="screen" aria-hidden="true">
-                <div class="layer" id="lCode"><div class="screen-code" id="miniCode"></div></div>
-                <div class="layer" id="lGame" style="opacity:0"><canvas id="demo" width="780" height="588"></canvas></div>
-                <div class="layer doc" id="lDoc" style="opacity:0">
+                <div class="layer show" id="lCode"><div class="screen-code" id="miniCode"></div></div>
+                <div class="layer" id="lGame"><canvas id="demo" width="780" height="588"></canvas></div>
+                <div class="layer doc" id="lDoc">
                   <h6>SANTHEESH SARAVANAN</h6>
                   <div class="s1">Junior Full-Stack Developer · Angular, React &amp; Flutter</div>
                   <div class="h">PROFESSIONAL SUMMARY</div><i></i><i style="width:92%"></i><i style="width:70%"></i>
@@ -763,17 +798,17 @@
     </div>
 
     <!-- chapter captions (scroll-driven) -->
-    <div class="cap" data-in=".27" data-out=".43">
+    <div class="cap" data-in=".27" data-out=".445">
       <span class="eyebrow">01 · On the screen</span>
       <h3>This is where the <em>code</em> happens.</h3>
       <p>Modular Angular with lazy loading and code-splitting. Page loads down 35%, Lighthouse at 95+. React and Flutter when the product calls for it.</p>
     </div>
-    <div class="cap" data-in=".46" data-out=".61">
+    <div class="cap" data-in=".445" data-out=".62">
       <span class="eyebrow">02 · After hours</span>
       <h3>Sometimes the screen <em>plays back.</em></h3>
       <p>Small side builds keep the fundamentals sharp. Click the monitor any time to play <b style="color:var(--amber2)">Bug Squash</b> yourself.</p>
     </div>
-    <div class="cap" data-in=".63" data-out=".77">
+    <div class="cap" data-in=".62" data-out=".77">
       <span class="eyebrow">03 · The short version</span>
       <h3>Everything on <em>one page.</em></h3>
       <p>2+ years full-stack at InGage Technologies. B.Tech IT. A published AR research paper.</p>
@@ -960,6 +995,11 @@
       <div class="eyebrow">07 · Contact</div>
       <div class="big" data-split>Let's <em>talk.</em></div>
       <p class="intro" style="margin-top:18px">Open to full-stack, frontend and Flutter roles. Based in Chennai, happy to work remote.</p>
+      <div class="cacts">
+        <a class="btn primary" href="#contact" data-mail="c2FudGhlZXNoNTJAZ21haWwuY29t" data-subject="Opportunity for Santheesh">Email me</a>
+        <button class="btn ghost" id="copyMail" type="button" aria-live="polite">Copy email</button>
+        <a class="btn ghost" href="resume.pdf" download="Santheesh-Saravanan-Resume.pdf">Download résumé</a>
+      </div>
       <div class="links">
         <a href="#contact" data-mail="c2FudGhlZXNoNTJAZ21haWwuY29t">Email <span></span></a>
         <a href="#contact" data-tel="KzkxIDk2Nzc0IDI3NDEz">Phone <span></span></a>
@@ -997,7 +1037,7 @@
     </div>
     <div class="pane on" id="p-code"><div class="screen-code" id="bigCode"></div></div>
     <div class="pane" id="p-game"><canvas id="game" width="900" height="540"></canvas></div>
-    <div class="pane" id="p-resume"><iframe data-src="resume.pdf" title="Résumé"></iframe></div>
+    <div class="pane" id="p-resume"><a class="btn primary popen" href="resume.pdf" target="_blank">Open résumé ↗</a><iframe data-src="resume.pdf" title="Résumé"></iframe></div>
   </div>
 </div>
 
@@ -1261,9 +1301,10 @@ $('#lamp').addEventListener('click',()=>document.body.classList.toggle('dark'));
   const svg=$('svg.scene'); let moved=false;
   const toSvg=(x,y)=>{ const m=svg.getScreenCTM().inverse(); return {x:m.a*x+m.c*y+m.e, y:m.b*x+m.d*y+m.f}; };   // works at any zoom
   $$('.scene .drag').forEach(g=>{
-    let o={x:0,y:0}, start=null, base=null, box=null;
+    let o={x:0,y:0}, start=null, base=null, box=null, glide=0;
     g.addEventListener('pointerdown',e=>{
       if(e.button) return;
+      cancelAnimationFrame(glide);
       start=toSvg(e.clientX,e.clientY); base={...o}; moved=false; box=g.getBBox();
       g.style.transition='';
       try{ g.setPointerCapture(e.pointerId); }catch(_){}        // keeps the drag going even if the pointer leaves the item
@@ -1278,19 +1319,17 @@ $('#lamp').addEventListener('click',()=>document.body.classList.toggle('dark'));
     });
     const end=()=>{
       start=null; g.classList.remove('grabbing');
-      if(g.id==='cup' && (o.x||o.y)){                          // the cup always glides back to its place
-        const from={...o}, t0=performance.now();
-        (function back(now){
-          const k=Math.min(1,(now-t0)/450), e=1-Math.pow(1-k,3);
-          o.x=from.x*(1-e); o.y=from.y*(1-e);
-          g.setAttribute('transform',`translate(${o.x.toFixed(1)} ${o.y.toFixed(1)})`);
-          if(k<1) requestAnimationFrame(back);
-        })(t0);
-      }
+      if(!o.x&&!o.y) return;
+      const from={...o}, t0=performance.now(), dur=reduce?1:550;   // let go: everything glides back to its place
+      (function back(now){
+        const k=clamp((now-t0)/dur), e=1-Math.pow(1-k,3);
+        o.x=from.x*(1-e); o.y=from.y*(1-e);
+        g.setAttribute('transform',`translate(${o.x.toFixed(1)} ${o.y.toFixed(1)})`);
+        if(k<1) glide=requestAnimationFrame(back);
+      })(t0);
     };
     g.addEventListener('pointerup',end); g.addEventListener('pointercancel',end);
     g.addEventListener('click',e=>{ if(moved){ e.stopImmediatePropagation(); e.preventDefault(); moved=false; } },true);   // a drag is not a click
-    g.addEventListener('dblclick',()=>{ o={x:0,y:0}; g.setAttribute('transform','translate(0 0)'); });                    // double-click: back to its spot
   });
 
   const cup=$('#cup'); let sips=0;
@@ -1310,7 +1349,7 @@ $('#lamp').addEventListener('click',()=>document.body.classList.toggle('dark'));
 /* ---------- menu ---------- */
 const menu=$('#menu'), scrim=$('#scrim');
 const lockScroll=()=>document.documentElement.classList.toggle('locked', menu.classList.contains('open')||modal.classList.contains('on'));
-const setMenu=on=>{ menu.classList.toggle('open',on); scrim.classList.toggle('on',on); menu.inert=!on; lockScroll(); if(on) menu.querySelector('a').focus({preventScroll:true}); };
+const setMenu=on=>{ menu.classList.toggle('open',on); scrim.classList.toggle('on',on); const was=!menu.inert; menu.inert=!on; lockScroll(); if(on) menu.querySelector('a').focus({preventScroll:true}); else if(was) $('#cord').focus({preventScroll:true}); };
 menu.inert=true;
 $('#cord').onclick=()=>{ const b=$('#cord'); b.classList.remove('tug'); void b.offsetWidth; b.classList.add('tug'); setTimeout(()=>setMenu(true),220); };
 $('#cord').addEventListener('animationend',e=>{ if(e.animationName==='tug') e.currentTarget.classList.remove('tug'); });
@@ -1363,9 +1402,15 @@ let mx=0, lastY=scrollY, vel=0;
 /* ---------- contact details (kept out of the HTML so simple scrapers miss them) ---------- */
 $$('[data-mail],[data-tel]').forEach(a=>{
   const mail=a.dataset.mail, v=atob(mail||a.dataset.tel), out=a.querySelector('span');
-  a.href=mail?'mailto:'+v:'tel:'+v.replace(/ /g,'');
+  a.href=mail?'mailto:'+v+(a.dataset.subject?'?subject='+encodeURIComponent(a.dataset.subject):''):'tel:'+v.replace(/ /g,'');
   if(out) out.textContent=v;
 });
+
+$('#copyMail').onclick=async e=>{
+  const b=e.currentTarget, v=atob($('[data-mail]').dataset.mail);
+  try{ await navigator.clipboard.writeText(v); b.textContent='Copied ✓'; }catch(_){ b.textContent=v; }   // no clipboard access: show the address instead
+  setTimeout(()=>b.textContent='Copy email',2500);
+};
 
 /* ---------- reveal + counters ---------- */
 function countUp(el){
@@ -1498,22 +1543,19 @@ function update(){
   let capVis=0;
   caps.forEach(c=>{
     const a=+c.dataset.in, b=+c.dataset.out;
-    const v=ss(a,a+.03,p)*(1-ss(b-.03,b,p));
+    const v=p>=a&&p<b?1:0;                                    // on or off: the CSS transition does the fade, so it always finishes
     capVis=Math.max(capVis,v);
     c.style.opacity=v;
-    c.style.transform=`translate(var(--cx,0px), calc(var(--cy,-50%) + ${(1-v)*(p<a+.03?40:-40)}px))`;
+    c.style.transform=`translate(var(--cx,0px), calc(var(--cy,-50%) + ${(1-v)*(p<a?40:-40)}px))`;
     c.classList.toggle('live',v>.6);
     if(c.inert!==(v<.5)) c.inert=(v<.5);                       // hidden captions: not focusable / not read out
   });
   capbg.style.opacity=capVis;
 
   /* screen content swaps */
-  const toGame=ss(.44,.47,p), toDoc=ss(.61,.64,p);
-  lCode.style.opacity=1-toGame;
-  lGame.style.opacity=toGame*(1-toDoc);
-  lDoc.style.opacity=toDoc;
-  if(toGame>0&&toDoc<1&&!demo.running) demo.start();
-  if((toGame===0||toDoc===1)&&demo.running) demo.stop();
+  const scr=p<.445?lCode:p<.62?lGame:lDoc;
+  [lCode,lGame,lDoc].forEach(l=>l.classList.toggle('show',l===scr));
+  if(scr===lGame){ if(!demo.running) demo.start(); } else if(demo.running) demo.stop();
 
   /* floating book */
   const rise=ss(.80,.88,p), open=ss(.88,.96,p);
