@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Santheesh Saravanan — Full-Stack Developer</title>
 <meta name="description" content="Santheesh Saravanan — Full-Stack Developer (Angular, React, Flutter), Chennai. Web apps, Android apps and WordPress sites." />
+<link rel="canonical" href="https://portfolio-santheesh4.vercel.app/" />
+<meta name="theme-color" content="#0b0b10" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://portfolio-santheesh4.vercel.app/" />
+<meta property="og:title" content="Santheesh Saravanan — Full-Stack Developer" />
+<meta property="og:description" content="Full-Stack Developer (Angular, React, Flutter), Chennai. Web apps, Android apps and WordPress sites." />
+<meta property="og:image" content="https://portfolio-santheesh4.vercel.app/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Santheesh Saravanan — Full-Stack Developer" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Mr+Dafoe&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
@@ -241,23 +254,20 @@
   .case::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#05060f;opacity:var(--dk,0);pointer-events:none}
   .case{position:sticky;top:calc(96px + var(--i) * 26px);margin-bottom:48px;background:linear-gradient(150deg,var(--navy2),var(--navy) 70%);border:1px solid #2a3360;border-radius:22px;
         padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;overflow:hidden;transform-origin:50% 0;box-shadow:0 -20px 60px -20px #000}
-  .case::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(#f4a63a22,transparent 70%)}
-  .case .meta{font-family:var(--mono);font-size:10.5px;color:#8890b8;letter-spacing:.12em}
-  .case h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.1;margin:12px 0 10px}
-  .case p{color:#b7bddc;font-size:14px;line-height:1.6;max-width:52ch}
-  .case ul{margin-top:14px;padding-left:18px;color:#b7bddc;font-size:13.5px;line-height:1.7}
-  .nums{display:flex;gap:28px;margin:22px 0}
-  .nums b{display:block;font-size:30px;color:var(--amber2);letter-spacing:-.02em}
-  .nums small{font-size:11px;color:#8890b8}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chips span{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:6px;background:#ffffff0d;color:#cfd4f2}
-  .flow{display:flex;flex-direction:column;gap:12px;align-self:center;position:relative;z-index:1}
-  .flow div{font-family:var(--mono);font-size:11.5px;padding:10px 14px;border-radius:10px;border:1px solid #39437a;background:#0e1330aa;color:#cfd4f2;position:relative;
-            opacity:0;transform:translateX(30px);transition:.6s cubic-bezier(.2,.8,.2,1)}
-  .case.in .flow div{opacity:1;transform:none}
-  .case.in .flow div:nth-child(2){transition-delay:.15s}.case.in .flow div:nth-child(3){transition-delay:.3s}.case.in .flow div:nth-child(4){transition-delay:.45s}
-  .flow div:not(:last-child)::after{content:"";position:absolute;left:22px;bottom:-13px;width:1px;height:12px;background:#4a5490}
-  .flow div.hl{border-color:var(--amber);color:var(--amber2);box-shadow:0 0 20px -6px var(--amber)}
+  .case::before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(#f4a63a22,transparent 70%)}
+  .case .meta{font-family:var(--mono);font-size:13px;color:#a3abd4;letter-spacing:.1em}
+  .case h3{font-size:clamp(26px,2.7vw,38px);letter-spacing:-.02em;line-height:1.12;margin:12px 0 10px;text-wrap:balance}
+  .case .tagline{color:#e3e7ff;font-size:17px;line-height:1.5}
+  .case ul{margin-top:12px;padding-left:20px;color:#b7bddc;font-size:15px;line-height:1.55}
+  .case li+li{margin-top:4px}
+  .ctext,.shot{position:relative;min-width:0}
+  .stack{margin-top:18px;border-top:1px solid #2f3a70}
+  .stack div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid #2f3a70;font-size:15px;line-height:1.4}
+  .stack dt{color:#a3abd4}
+  .stack dd{color:var(--amber2);font-weight:600}
+  .shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #39437a}
+  .shot figcaption{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin-top:14px;font-size:14px;color:#cfd4f2}
+  .shot figcaption i{font-style:normal;color:var(--amber)}
 
   /* experience */
   .exp{display:grid;grid-template-columns:260px 1fr;gap:40px;margin-top:80px;border-top:1px solid var(--line);padding-top:40px}
@@ -400,6 +410,111 @@
     .win95{height:90vh}
   }
 
+  /* ---------- readable sizes + alignment on every screen ---------- */
+  .sig{font-size:42px}
+  .top .rlink{font-size:17px;font-weight:600;padding:8px 6px}
+  .bulb{width:36px;height:126px;margin-bottom:-62px}
+  .bulb svg{width:36px;height:126px}
+  .bulb .halo{top:96px;width:120px;height:120px;margin:-60px 0 0 -60px}
+  .eyebrow{font-size:13px}
+  .intro{font-size:17px}
+  .case{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:38px}
+  #work .wrap,#journey .wrap{max-width:1200px}
+  .exp h3{font-size:24px}.exp .when{font-size:14px}.exp .co{font-size:16px}
+  .win p{font-size:15.5px}
+  .cert{font-size:15px}.cert b{font-size:17px}
+  .links a{font-size:18px;gap:16px}.links a span{font-size:15px}
+  .rbook small{font-size:12px;opacity:.8}
+  .rbook .tiny{font-size:10.5px;opacity:.85;padding:0 14px}
+  .rbook small{letter-spacing:.2em}
+  footer{font-size:13px;color:var(--mute);gap:12px;flex-wrap:wrap}
+
+  .sk p{font-size:15px;line-height:1.45}.sk h5{font-size:12px;margin:12px 0 3px}.sk .head{font-size:11px}
+  @media (min-width:901px) and (max-height:820px){ .sk p{font-size:13.5px;line-height:1.4}.sk h5{font-size:11px;margin:8px 0 2px} }
+  @media (min-width:901px) and (max-height:680px){ .sk p{font-size:11.5px;line-height:1.36}.sk h5{font-size:9.5px;margin:6px 0 1px} }
+  .jhead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .jhead h2{margin-bottom:0}
+  .years{font-size:clamp(52px,7vw,104px);white-space:nowrap}
+  .journey{display:block;margin-top:34px}
+  #wave{display:block;max-height:54vh}
+  #wave text{font-size:14px;fill:#c3bfcb}
+  #wave text.y{font-size:17px;font-weight:600}
+  .jcap{font-size:17px;line-height:1.5;margin-top:22px;text-align:center}
+  .jlist{display:none;list-style:none;position:relative}
+  .jlist::before,.jlist::after{content:"";position:absolute;left:7px;top:12px;bottom:34px;width:2px;background:#ffffff1c}
+  .jlist::after{background:linear-gradient(var(--amber),var(--amber2));transform:scaleY(var(--jd,0));transform-origin:0 0}
+  .jlist li{position:relative;display:grid;grid-template-columns:62px 1fr;gap:10px;padding:0 0 22px 32px;opacity:.35;transition:opacity .4s}
+  .jlist li.on{opacity:1}
+  .jlist li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:#3a3944;z-index:1;transition:.4s}
+  .jlist li.on::before{background:var(--amber2);box-shadow:0 0 14px var(--amber)}
+  .jlist b{font-family:var(--mono);font-size:19px;color:var(--amber2);font-weight:500;line-height:1.35}
+  .jlist strong{display:block;font-size:19px;line-height:1.35}
+  .jlist span{display:block;font-size:15.5px;line-height:1.4;color:var(--mute)}
+
+  @media (max-width:900px),(max-height:560px){
+    #wave,.jcap{display:none}
+    .jlist{display:block}
+  }
+  @media (max-width:900px){
+    .sig{font-size:38px}
+    .bulb{width:32px;height:112px;margin-bottom:-56px}
+    .bulb svg{width:32px;height:112px}
+    .bulb .halo{top:85px}
+    .case{grid-template-columns:minmax(0,1fr);gap:22px}
+    .shot{order:-1}
+    .jsticky{padding:70px 20px 0}
+  }
+  @media (min-width:601px) and (max-width:900px){
+    .jlist li{padding-bottom:34px;grid-template-columns:90px 1fr}
+    .jlist b,.jlist strong{font-size:24px}.jlist span{font-size:18px}
+  }
+  @media (max-width:600px){
+    .case{padding:18px;border-radius:18px}
+    .stack div{grid-template-columns:84px 1fr}
+    .certs{grid-template-columns:1fr}
+    .sk p{font-size:12px;line-height:1.4}.sk h5{font-size:10px;letter-spacing:.1em;margin:9px 0 2px}.sk .head{font-size:9px;letter-spacing:.1em}
+    .jhead .years{display:none}
+    .links a span{font-size:14px}
+    .shot figcaption{font-size:13px;gap:2px 7px}
+  }
+  @media (min-width:901px) and (min-height:561px) and (max-height:700px){
+    .jsticky{padding-top:76px}
+    .jsticky h2{font-size:44px;margin-top:6px}
+    .years{font-size:60px}
+    .journey{margin-top:16px}
+    #wave{max-height:48vh}
+    .jcap{margin-top:12px}
+  }
+  @media (max-width:600px) and (max-height:600px){
+    .sk p{font-size:9.5px!important}
+    .jsticky .eyebrow{display:none}
+    .jlist li{padding-bottom:9px!important}
+  }
+  @media (max-width:600px) and (max-height:700px){
+    .sk p{font-size:10.5px;line-height:1.35}.sk h5{font-size:9px;margin:6px 0 1px}
+    .jsticky h2{font-size:30px;margin-top:8px}
+    .journey{margin-top:20px}
+    .jlist li{padding-bottom:13px}
+    .jlist b,.jlist strong{font-size:17px}.jlist span{font-size:14.5px}
+  }
+  @media (max-height:560px) and (orientation:landscape){
+    .sk p{font-size:10px;line-height:1.3}.sk h5{font-size:8.5px;margin:4px 0 0}.sk .head{font-size:8px}
+    .sig{font-size:30px}
+    .bulb,.bulb svg{width:24px;height:76px}
+    .bulb{margin-bottom:-34px}
+    .bulb .halo{top:58px;width:80px;height:80px;margin:-40px 0 0 -40px}
+    .case{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:20px}
+    .shot{order:0}
+    .jsticky{padding:56px 24px 0}
+    .jhead .years{font-size:44px}
+    .jlist{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:6px}
+    .jlist li{display:block;padding:28px 0 0}
+    .jlist::before,.jlist::after{left:0;right:0;top:7px;bottom:auto;width:auto;height:2px}
+    .jlist::after{transform:scaleX(var(--jd,0))}
+    .jlist li::before{top:0}
+    .jlist strong{font-size:16px}.jlist span{font-size:14px}
+  }
+
   /* ---------- loading screen: a 3D cube of code that assembles as the page loads ---------- */
   html.loading,html.loading body{overflow:hidden}
   #loader{--k:0;position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;
@@ -505,7 +620,7 @@
   <div class="msoc">
     <a href="https://www.linkedin.com/in/santheesh-s-a02102240/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     <a href="https://github.com/santheesh52" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    <a href="mailto:santheesh52@gmail.com">Email</a>
+    <a href="#contact" data-mail="c2FudGhlZXNoNTJAZ21haWwuY29t">Email</a>
   </div>
   <p>Tip: scroll slowly. The camera moves with you. The lamp and the monitor are clickable.</p>
 </nav>
@@ -693,7 +808,7 @@
             <h5>Languages</h5><p>TypeScript · JavaScript (ES6+) · Dart · HTML5 · CSS3 · SASS</p>
             <h5>Frontend</h5><p>Angular · React · Angular Material · PrimeNG · Bootstrap 5 · Responsive design</p>
             <h5>Mobile</h5><p>Flutter (Android)</p>
-            <h5>Backend &amp; APIs</h5><p>Django · Node.js · REST APIs</p>
+            <h5>Backend &amp; APIs</h5><p>Django · Node.js · Express · REST APIs</p>
             <h5>Websites</h5><p>WordPress + CDN</p>
             <h5>Also</h5><p>Unity 3D e-learning · Augmented reality</p>
           </div>
@@ -713,56 +828,64 @@
     <div class="reveal">
       <div class="eyebrow">05 · Selected work</div>
       <h2 data-split>Four products I built <em>end to end.</em></h2>
-      <p class="intro">Built at InGage Technologies and on my own time. Some code stays private, so each card shows the problem, how it fits together and what it does.</p>
+      <p class="intro">Built at InGage Technologies and on my own time. The code is private, so the pictures are illustrations with sample data. Each card shows what the product does and the full stack behind it.</p>
     </div>
 
     <div class="cases">
       <article class="case" style="--i:0">
-        <div>
+        <div class="ctext">
           <div class="meta">01 · WEBSITE · WORDPRESS</div>
-          <h3>A website the team can update without a developer.</h3>
-          <p>A website developed on WordPress, with pages and content that can be edited straight from the dashboard.</p>
-          <ul><li>WordPress theme and page layouts set up for the site's content.</li><li>CDN in front of the site for faster page delivery.</li></ul>
-          <div class="nums"><div><b>CMS</b><small>edited from the dashboard</small></div><div><b>CDN</b><small>faster delivery</small></div></div>
-          <div class="chips"><span>WordPress</span><span>CDN</span><span>Responsive</span></div>
+          <h3>Website Development</h3>
+          <p class="tagline">A website the team can update without a developer.</p>
+          <ul><li>Pages and content are edited straight from the WordPress dashboard.</li><li>A CDN sits in front of the site for faster page delivery.</li></ul>
+          <dl class="stack"><div><dt>Frontend</dt><dd>WordPress theme, responsive layouts</dd></div><div><dt>Backend</dt><dd>WordPress CMS</dd></div><div><dt>Delivery</dt><dd>CDN</dd></div></dl>
         </div>
-        <div class="flow"><div>Visitor</div><div class="hl">WordPress site</div><div>CDN</div><div>Team edits content</div></div>
+        <figure class="shot">
+          <img src="images/project-wordpress.svg" width="640" height="400" loading="lazy" alt="Illustration: a page being edited in the WordPress dashboard, next to the published website" />
+          <figcaption><span>Team edits a page</span><i aria-hidden="true">→</i><span>WordPress</span><i aria-hidden="true">→</i><span>CDN</span><i aria-hidden="true">→</i><span>Visitor</span></figcaption>
+        </figure>
       </article>
 
       <article class="case" style="--i:1">
-        <div>
-          <div class="meta">02 · EDTECH · REACT + AWS</div>
-          <h3>One place for students to find courses, internships &amp; hackathons.</h3>
-          <p>A learning and skill-development site presenting certification programs, internships and hackathons to students and institutions.</p>
-          <ul><li>React front end with reusable sections for each program type.</li><li>AWS backend services for site data and user enquiries.</li></ul>
-          <div class="nums"><div><b data-count="4">0</b><small>program types</small></div><div><b>AWS</b><small>backend services</small></div></div>
-          <div class="chips"><span>React</span><span>AWS</span><span>REST APIs</span><span>Responsive</span></div>
+        <div class="ctext">
+          <div class="meta">02 · FULL STACK · MERN</div>
+          <h3>EdTech Learning &amp; Skill Development Website</h3>
+          <p class="tagline">One place for students to find courses, certifications, internships and hackathons.</p>
+          <ul><li>React front end with reusable sections for each program type.</li><li>REST API that serves program data and stores user enquiries.</li></ul>
+          <dl class="stack"><div><dt>Frontend</dt><dd>React</dd></div><div><dt>Backend</dt><dd>Node.js, Express, REST API</dd></div><div><dt>Database</dt><dd>MongoDB</dd></div><div><dt>Cloud</dt><dd>AWS</dd></div></dl>
         </div>
-        <div class="flow"><div>Student / institution</div><div class="hl">React front end</div><div>REST API</div><div>AWS · data + enquiries</div></div>
+        <figure class="shot">
+          <img src="images/project-edtech.svg" width="640" height="400" loading="lazy" alt="Illustration: learning website home page with courses, certificates, internships and hackathons" />
+          <figcaption><span>Student</span><i aria-hidden="true">→</i><span>React site</span><i aria-hidden="true">→</i><span>Express API</span><i aria-hidden="true">→</i><span>MongoDB</span></figcaption>
+        </figure>
       </article>
 
       <article class="case" style="--i:2">
-        <div>
-          <div class="meta">03 · ANDROID · FLUTTER + DJANGO (PYTHON)</div>
-          <h3>Knowing where every trainer is, and how far along they are.</h3>
-          <p>An Android app that tracks and monitors trainer activity and progress, backed by a Python Django API.</p>
-          <ul><li>Flutter UI for trainers to log activity and see progress.</li><li>Django REST endpoints to record and retrieve trainer data.</li></ul>
-          <div class="nums"><div><b>Android</b><small>Flutter app</small></div><div><b>Django</b><small>REST backend</small></div></div>
-          <div class="chips"><span>Flutter</span><span>Dart</span><span>Django</span><span>Python</span></div>
+        <div class="ctext">
+          <div class="meta">03 · FULL STACK · ANDROID</div>
+          <h3>Trainer Tracking &amp; Monitoring App</h3>
+          <p class="tagline">See what every trainer is doing, and how far along they are.</p>
+          <ul><li>Trainers log their activity from an Android phone.</li><li>The Django API records it and returns progress for monitoring.</li></ul>
+          <dl class="stack"><div><dt>App</dt><dd>Flutter, Dart (Android)</dd></div><div><dt>Backend</dt><dd>Django (Python), REST API</dd></div></dl>
         </div>
-        <div class="flow"><div>Trainer logs activity</div><div class="hl">Flutter Android app</div><div>Django REST API</div><div>Progress &amp; monitoring</div></div>
+        <figure class="shot">
+          <img src="images/project-trainer.svg" width="640" height="400" loading="lazy" alt="Illustration: two phone screens, one for logging a training activity and one showing trainer progress" />
+          <figcaption><span>Trainer logs activity</span><i aria-hidden="true">→</i><span>Flutter app</span><i aria-hidden="true">→</i><span>Django API</span><i aria-hidden="true">→</i><span>Progress view</span></figcaption>
+        </figure>
       </article>
 
       <article class="case" style="--i:3">
-        <div>
-          <div class="meta">04 · WEB APP · ANGULAR + SUPABASE</div>
-          <h3>A work tracker managers actually open.</h3>
-          <p>A web app to track employee work and status, with responsive dashboards for managers to review activity at a glance.</p>
-          <ul><li>Modular Angular with lazy-loaded feature routes.</li><li>Supabase for auth and data, on a PostgreSQL database.</li><li>Dashboard views for managers, task views for employees.</li></ul>
-          <div class="nums"><div><b>Live</b><small>status views</small></div><div><b>RBAC</b><small>role-based access</small></div></div>
-          <div class="chips"><span>Angular</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span></div>
+        <div class="ctext">
+          <div class="meta">04 · FULL STACK · WEB APP</div>
+          <h3>Employee Work Tracking System</h3>
+          <p class="tagline">Managers see who is working on what, at a glance.</p>
+          <ul><li>Employees update their tasks; managers get dashboard views.</li><li>Sign-in and role-based access handled through Supabase.</li></ul>
+          <dl class="stack"><div><dt>Frontend</dt><dd>Angular, TypeScript</dd></div><div><dt>Backend</dt><dd>Supabase (auth and data)</dd></div><div><dt>Database</dt><dd>PostgreSQL</dd></div></dl>
         </div>
-        <div class="flow"><div>Employee updates task</div><div class="hl">Angular · lazy modules</div><div>Supabase · auth + roles</div><div>PostgreSQL</div><div>Manager dashboard</div></div>
+        <figure class="shot">
+          <img src="images/project-tracker.svg" width="640" height="400" loading="lazy" alt="Illustration: manager dashboard with task totals, team activity and status labels" />
+          <figcaption><span>Employee</span><i aria-hidden="true">→</i><span>Angular app</span><i aria-hidden="true">→</i><span>Supabase</span><i aria-hidden="true">→</i><span>Manager dashboard</span></figcaption>
+        </figure>
       </article>
     </div>
 
@@ -773,10 +896,10 @@
         <div class="co">InGage Technologies Pvt Ltd, Chennai</div>
       </div>
       <div class="wins">
-        <div class="win"><b><span data-count="35" data-prefix="−" data-suffix="%">0</span></b><p>page load time on modular Angular apps with lazy loading, code-splitting and bundle optimisation. 95+ Lighthouse.</p></div>
+        <div class="win"><b><span data-count="35" data-prefix="−" data-suffix="%">−35%</span></b><p>page load time on modular Angular apps with lazy loading, code-splitting and bundle optimisation. 95+ Lighthouse.</p></div>
         <div class="win"><b>OTP + JWT</b><p>Firebase OTP authentication with JWT token management and role-based access control.</p></div>
-        <div class="win"><b><span data-count="10" data-suffix="+">0</span></b><p>reusable UI components (Angular Material, PrimeNG, Bootstrap 5) that keep design consistent and features shipping faster.</p></div>
-        <div class="win"><b><span data-count="10" data-suffix="k+">0</span></b><p>monthly impressions on WordPress sites optimised with a CDN, plus Unity 3D e-learning modules.</p></div>
+        <div class="win"><b><span data-count="10" data-suffix="+">10+</span></b><p>reusable UI components (Angular Material, PrimeNG, Bootstrap 5) that keep design consistent and features shipping faster.</p></div>
+        <div class="win"><b><span data-count="10" data-suffix="k+">10k+</span></b><p>monthly impressions on WordPress sites optimised with a CDN, plus Unity 3D e-learning modules.</p></div>
         <div class="win"><b>Firebase ML</b><p>an adaptive learning platform with personalised learning paths and content recommendations.</p></div>
         <div class="win"><b>Claude</b><p>prompt engineering to support coding, debugging, code review and documentation.</p></div>
       </div>
@@ -789,20 +912,30 @@
   <div class="jsticky">
     <div class="wrap" style="width:100%">
       <div class="eyebrow">06 · The roadmap</div>
-      <h2 style="margin-bottom:0">From classroom <em>to cloud.</em></h2>
+      <div class="jhead">
+        <h2>From classroom <em>to cloud.</em></h2>
+        <div class="years" aria-hidden="true">'20–<span id="yA">'20</span></div>
+      </div>
       <div class="journey">
-        <div class="years"><span id="yA">'20</span>–'26</div>
-        <svg id="wave" viewBox="0 0 800 260">
+        <svg id="wave" viewBox="0 0 830 262" aria-hidden="true">
           <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#f4a63a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf7a"/></linearGradient></defs>
           <path class="ghost" d="M20 200 C 90 200, 100 80, 170 80 S 260 200, 330 200 S 420 70, 490 70 S 600 170, 680 40"/>
           <path class="path" id="wpath" d="M20 200 C 90 200, 100 80, 170 80 S 260 200, 330 200 S 420 70, 490 70 S 600 170, 680 40"/>
-          <g class="m" data-at="0"><circle cx="20" cy="200" r="5" fill="#ffcf7a"/><text class="y" x="10" y="228">2020</text><text x="10" y="244">B.Tech IT begins</text></g>
-          <g class="m" data-at=".2"><circle cx="170" cy="80" r="5" fill="#ffcf7a"/><text class="y" x="140" y="56">2023</text><text x="110" y="40">AR research paper · MICA</text></g>
-          <g class="m" data-at=".42"><circle cx="330" cy="200" r="5" fill="#ffcf7a"/><text class="y" x="310" y="228">2024</text><text x="250" y="244">Graduated · Wipro Java FS · InGage</text></g>
-          <g class="m" data-at=".66"><circle cx="490" cy="70" r="5" fill="#ffcf7a"/><text class="y" x="470" y="46">2025</text><text x="410" y="30">12 Google Cloud skill badges</text></g>
-          <g class="m" data-at=".97"><circle cx="680" cy="40" r="12" fill="none" stroke="#ffcf7a55"/><text class="y" x="698" y="36">2026 →</text><text x="698" y="52">Work tracker</text><text x="698" y="66">· what's next</text></g>
+          <g class="m" data-at="0"><circle cx="20" cy="200" r="6" fill="#ffcf7a"/><text class="y" x="12" y="230" text-anchor="start">2020</text><text x="12" y="250" text-anchor="start">B.Tech IT begins</text></g>
+          <g class="m" data-at=".2"><circle cx="170" cy="80" r="6" fill="#ffcf7a"/><text class="y" x="170" y="56" text-anchor="middle">2023</text><text x="170" y="36" text-anchor="middle">AR research paper · MICA</text></g>
+          <g class="m" data-at=".42"><circle cx="330" cy="200" r="6" fill="#ffcf7a"/><text class="y" x="330" y="230" text-anchor="middle">2024</text><text x="330" y="250" text-anchor="middle">Graduated · Wipro Java FS · InGage</text></g>
+          <g class="m" data-at=".66"><circle cx="490" cy="70" r="6" fill="#ffcf7a"/><text class="y" x="490" y="46" text-anchor="middle">2025</text><text x="490" y="26" text-anchor="middle">12 Google Cloud skill badges</text></g>
+          <g class="m" data-at=".97"><circle cx="680" cy="40" r="12" fill="none" stroke="#ffcf7a55"/><text class="y" x="702" y="36">2026 →</text><text x="702" y="56">Work tracker</text><text x="702" y="74">+ what's next</text></g>
           <circle class="head" id="whead" r="6" cx="20" cy="200"/>
         </svg>
+        <!-- same roadmap as a list, for phones, tablets and very short screens -->
+        <ol class="jlist" id="jlist">
+          <li data-at="0"><b>2020</b><div><strong>B.Tech IT begins</strong><span>M.Kumarasamy College of Engineering</span></div></li>
+          <li data-at=".2"><b>2023</b><div><strong>AR research paper</strong><span>Published at MICA</span></div></li>
+          <li data-at=".42"><b>2024</b><div><strong>Graduated, joined InGage</strong><span>Plus Wipro Java Full Stack program</span></div></li>
+          <li data-at=".66"><b>2025</b><div><strong>12 Google Cloud badges</strong><span>Google Cloud Skills Boost</span></div></li>
+          <li data-at=".95"><b>2026</b><div><strong>Work tracker</strong><span>And looking for what's next</span></div></li>
+        </ol>
       </div>
       <div class="jcap" id="jcap"></div>
     </div>
@@ -828,8 +961,8 @@
       <div class="big" data-split>Let's <em>talk.</em></div>
       <p class="intro" style="margin-top:18px">Open to full-stack, frontend and Flutter roles. Based in Chennai, happy to work remote.</p>
       <div class="links">
-        <a href="mailto:santheesh52@gmail.com">Email <span>santheesh52@gmail.com</span></a>
-        <a href="tel:+919677427413">Phone <span>+91 96774 27413</span></a>
+        <a href="#contact" data-mail="c2FudGhlZXNoNTJAZ21haWwuY29t">Email <span></span></a>
+        <a href="#contact" data-tel="KzkxIDk2Nzc0IDI3NDEz">Phone <span></span></a>
         <a href="https://www.linkedin.com/in/santheesh-s-a02102240/" target="_blank" rel="noopener noreferrer">LinkedIn <span>in/santheesh-s ↗</span></a>
         <a href="https://github.com/santheesh52" target="_blank" rel="noopener noreferrer">GitHub <span>santheesh52 ↗</span></a>
       </div>
@@ -1223,9 +1356,16 @@ $$('[data-split]').forEach(el=>{
 });
 
 /* ---------- marquee ---------- */
-const words=['Angular','React','Flutter','Django','Firebase','Supabase','PostgreSQL','TypeScript','Node.js','AWS','WordPress','GitHub','Dart'];
+const words=['Angular','React','Flutter','Django','Firebase','Supabase','PostgreSQL','TypeScript','Node.js','Express','MongoDB','AWS','WordPress','GitHub','Dart'];
 $('#mtrack').innerHTML=[...words,...words,...words].map(w=>`<span>${w}</span><b>✦</b>`).join('');
 let mx=0, lastY=scrollY, vel=0;
+
+/* ---------- contact details (kept out of the HTML so simple scrapers miss them) ---------- */
+$$('[data-mail],[data-tel]').forEach(a=>{
+  const mail=a.dataset.mail, v=atob(mail||a.dataset.tel), out=a.querySelector('span');
+  a.href=mail?'mailto:'+v:'tel:'+v.replace(/ /g,'');
+  if(out) out.textContent=v;
+});
 
 /* ---------- reveal + counters ---------- */
 function countUp(el){
@@ -1264,7 +1404,7 @@ measure(); addEventListener('resize',()=>{ measure(); buildTicks(); update(); })
 /* ---------- journey path ---------- */
 const wpath=$('#wpath'), wlen=wpath.getTotalLength(), whead=$('#whead'), jstage=$('#journey');
 wpath.style.strokeDasharray=wlen; wpath.style.strokeDashoffset=wlen;
-const marks=$$('#wave .m'), jcap=$('#jcap');
+const marks=$$('#wave .m,#jlist li'), jlist=$('#jlist'), jcap=$('#jcap');
 const JCAPS=[[0,'<b>2020</b> · started B.Tech in Information Technology, M.Kumarasamy College of Engineering'],
              [.2,'<b>2023</b> · published “Furniture for House Decor Using Augmented Reality” at MICA'],
              [.42,'<b>2024</b> · graduated, finished Wipro Java Full Stack readiness, joined InGage Technologies'],
@@ -1322,6 +1462,12 @@ rbook.parentElement.addEventListener('mouseleave',()=>rbook.style.transform='');
 
 /* ================= the main scroll update ================= */
 const cards=$$('.case'), workEl=$('#work');
+function layCards(){
+  const vh=innerHeight, step=vh<800?12:24;
+  cards.forEach((c,i)=>{ c.style.top=Math.min(92+i*step, vh-c.offsetHeight-16)+'px'; });
+}
+layCards(); addEventListener('resize',layCards);
+if('ResizeObserver' in window){ const ro=new ResizeObserver(layCards); cards.forEach(c=>ro.observe(c)); }
 function fmt(s){ s=Math.round(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 function update(){
   const y=scrollY, vh=innerHeight, max=document.documentElement.scrollHeight-vh;
@@ -1396,6 +1542,7 @@ function update(){
   wpath.style.strokeDashoffset=wlen*(1-jd);
   const pt=wpath.getPointAtLength(wlen*jd); whead.setAttribute('cx',pt.x); whead.setAttribute('cy',pt.y);
   marks.forEach(m=>m.classList.toggle('on',jd>=+m.dataset.at-.001&&jp>0));
+  jlist.style.setProperty('--jd',jd.toFixed(3));
   $('#yA').textContent="'"+(20+Math.round(jd*6));
   let cap=JCAPS[0][1]; JCAPS.forEach(([at,t])=>{ if(jd>=at) cap=t; });
   if(jcap.innerHTML!==cap) jcap.innerHTML=cap;
